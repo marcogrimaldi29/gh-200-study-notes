@@ -28,17 +28,21 @@ const { isHome = false } = Astro.props;
 
 <ThemeToggle />
 
-{
-  !isHome && (
-    <a class="float-btn float-home" href={href('')} aria-label="Back to the home page">
-      <Octicon name="home" />
-    </a>
-  )
-}
+{/* A labelled landmark, so the shortcuts aren't stray content outside every
+    region. The buttons stay position: fixed, so the nav itself takes no space. */}
+<nav class="float-nav" aria-label="Page shortcuts">
+  {
+    !isHome && (
+      <a class="float-btn float-home" href={href('')} aria-label="Back to the home page">
+        <Octicon name="home" />
+      </a>
+    )
+  }
 
-<button type="button" class="float-btn float-top" id="back-to-top" aria-label="Back to top">
-  <Octicon name="arrow-up" />
-</button>
+  <button type="button" class="float-btn float-top" id="back-to-top" aria-label="Back to top">
+    <Octicon name="arrow-up" />
+  </button>
+</nav>
 
 <script>
   const buttons = Array.from(document.querySelectorAll<HTMLElement>('.float-btn'));

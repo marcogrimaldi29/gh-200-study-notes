@@ -26,11 +26,17 @@ interface Props {
 }
 
 const { code, caption, variant = 'default' } = Astro.props;
+
+// Each diagram is named after its caption: the rendered SVG points at this id
+// with aria-labelledby, so a screen reader announces what the diagram shows.
+// The id is a hash of the caption and the source, so builds stay reproducible.
+const hash = [...`${caption}${code}`].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+const captionId = caption ? `diagram-caption-${hash.toString(36)}` : undefined;
 ---
 
 <figure class:list={['figure', variant === 'run' && 'figure-run']}>
-  <pre class="mermaid" data-variant={variant}>{code.trim()}</pre>
-  {caption && <figcaption>{caption}</figcaption>}
+  <pre class="mermaid" data-variant={variant} data-caption-id={captionId}>{code.trim()}</pre>
+  {caption && <figcaption id={captionId}>{caption}</figcaption>}
 </figure>
 
 <script>
@@ -146,6 +152,8 @@ const { code, caption, variant = 'default' } = Astro.props;
         const svg = n.querySelector('svg');
         const natural = svg?.viewBox?.baseVal?.width;
         if (svg && natural) svg.style.minWidth = `${Math.min(natural, 560)}px`;
+        // Name the diagram after its caption (set again on every re-render).
+        if (svg && n.dataset.captionId) svg.setAttribute('aria-labelledby', n.dataset.captionId);
       });
 
       // Rendering changes the page height substantially, which invalidates any

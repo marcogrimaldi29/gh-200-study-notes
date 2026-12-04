@@ -1,0 +1,95 @@
+---
+/**
+ * Makes sideways-scrolling tables and diagrams reachable by keyboard.
+ *
+ * Wide comparison tables and Mermaid diagrams scroll horizontally on narrow
+ * screens. Without a Tab stop, someone who can't use a mouse or touch has no
+ * way to scroll them (WCAG 2.1.1). Shiki's code blocks and the log panels are
+ * focusable, named regions already, so only these two need help.
+ *
+ * Only containers that actually overflow become focusable, so wide screens get
+ * no extra Tab stops. A table wrapper becomes a region named after the nearest
+ * heading. A diagram figure keeps its figure role, which its caption already
+ * names, and only takes a Tab stop. A ResizeObserver keeps this right as the
+ * window is resized, the font loads, diagrams render or the sidebar folds.
+ *
+ * Landmarks need distinct names, so when two regions on a page would share one
+ * (two code blocks labelled "Code: yaml", two tables under one heading), the
+ * later ones are numbered: "Code: yaml (2)".
+ */
+---
+
+<script>
+  import { EVT_DIAGRAMS } from '../lib/keys';
+
+  const SELECTOR = '.table-wrap, .figure';
+
+  function tableLabel(el: HTMLElement): string {
+    const caption = el.querySelector('caption')?.textContent?.trim();
+    if (caption) return caption;
+
+    let heading = '';
+    for (const h of document.querySelectorAll<HTMLElement>('main h2, main h3')) {
+      if (!(h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      heading = h.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    }
+    return heading ? `Table: ${heading}` : 'Table';
+  }
+
+  function update(el: HTMLElement) {
+    const scrolls = el.scrollWidth > el.clientWidth + 1;
+    const managed = 'scrollRegion' in el.dataset;
+    const isTable = el.matches('.table-wrap');
+
+    if (scrolls && !managed && !el.hasAttribute('tabindex')) {
+      el.dataset.scrollRegion = '';
+      el.tabIndex = 0;
+      if (isTable) {
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', tableLabel(el));
+      }
+    } else if (!scrolls && managed) {
+      delete el.dataset.scrollRegion;
+      el.removeAttribute('tabindex');
+      if (isTable) {
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+        delete el.dataset.baseLabel;
+      }
+    }
+  }
+
+  function dedupe() {
+    const seen = new Map<string, number>();
+    for (const el of document.querySelectorAll<HTMLElement>('main [role="region"][aria-label]')) {
+      const base = el.dataset.baseLabel ?? el.getAttribute('aria-label')!;
+      el.dataset.baseLabel = base;
+      const n = (seen.get(base) ?? 0) + 1;
+      seen.set(base, n);
+      el.setAttribute('aria-label', n === 1 ? base : `${base} (${n})`);
+    }
+  }
+
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) update(entry.target as HTMLElement);
+    dedupe();
+  });
+
+  for (const el of document.querySelectorAll<HTMLElement>(SELECTOR)) {
+    observer.observe(el);
+    // A diagram's width changes when Mermaid swaps its source for an SVG, which
+    // the figure's own box may not reflect, so watch the content too.
+    const inner = el.querySelector<HTMLElement>('pre.mermaid');
+    if (inner) new ResizeObserver(() => update(el)).observe(inner);
+  }
+
+  // Also check straight away, on load and once diagrams have rendered, rather
+  // than waiting for the observer's first callback, which a browser may delay.
+  const checkAll = () => {
+    document.querySelectorAll<HTMLElement>(SELECTOR).forEach(update);
+    dedupe();
+  };
+  checkAll();
+  window.addEventListener('load', checkAll);
+  window.addEventListener(EVT_DIAGRAMS, checkAll);
+</script>

@@ -376,7 +376,7 @@ flowchart LR
   />
   <div class="table-wrap">
     <table class="tbl">
-      <thead><tr><th></th><th>Workflow template</th><th>Reusable workflow</th><th>Composite action</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Compared on</span></th><th>Workflow template</th><th>Reusable workflow</th><th>Composite action</th></tr></thead>
       <tbody>
         <tr><td><strong>What it is</strong></td><td>A scaffold copied into a repository</td><td>A workflow with <code>on: workflow_call</code></td><td>An action whose <code>runs.using</code> is <code>composite</code></td></tr>
         <tr><td><strong>Used at</strong></td><td>Creation time, once</td><td>Job level: <code>jobs.&lt;id&gt;.uses</code></td><td>Step level: <code>steps[*].uses</code></td></tr>
@@ -392,7 +392,7 @@ flowchart LR
   <h3 id="disable-or-delete-a-workflow">Disable or delete a workflow</h3>
   <div class="table-wrap">
     <table class="tbl">
-      <thead><tr><th></th><th>Disable</th><th>Delete</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Compared on</span></th><th>Disable</th><th>Delete</th></tr></thead>
       <tbody>
         <tr><td><strong>How</strong></td><td>Workflow's <strong>⋯ → Disable workflow</strong>, <code>gh workflow disable</code>, or <code>PUT …/workflows/{'{workflow_id}'}/disable</code></td><td>Remove the file from the branch (a commit), then optionally delete its runs</td></tr>
         <tr><td><strong>File</strong></td><td>Stays in the repository, unchanged</td><td>Gone from that branch</td></tr>

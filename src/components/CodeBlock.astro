@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components';
+import type { ShikiTransformer } from 'shiki';
 import { transformerWorkflowExpressions } from '../lib/shiki-expressions';
 import LogPanel from './LogPanel.astro';
 import Octicon from './Octicon.astro';
@@ -16,8 +17,11 @@ import type { Status } from './StatusIcon.astro';
  *   gets just a language label.
  * - A **log** (`lang="log"`) is handed to LogPanel and drawn like a job log.
  *
- * Highlighting is done by Shiki at build time with GitHub's light and dark
- * themes; in YAML, `${{ … }}` expressions are marked by a Shiki transformer so
+ * Highlighting is done by Shiki at build time with GitHub's high-contrast light
+ * theme and its default dark theme, whose token colours all reach 4.5:1 on the
+ * code background in both site themes. Shiki makes the <pre> focusable so it can
+ * be scrolled with the keyboard; a transformer also names it as a region, so a
+ * screen reader says what has taken focus. In YAML, `${{ … }}` expressions are marked by a Shiki transformer so
  * they stand out as they do in GitHub's workflow editor.
  */
 interface Props {
@@ -47,7 +51,16 @@ while (lines.length && !lines[0].trim()) lines.shift();
 while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
 const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length));
 const source = lines.map((l) => l.slice(indent).trimEnd()).join(NL);
-const transformers = yaml ? [transformerWorkflowExpressions()] : [];
+const regionLabel = `Code: ${file ?? label ?? lang}`;
+const nameRegion: ShikiTransformer = {
+  name: 'gh200:code-region',
+  pre(node) {
+    node.properties.role = 'region';
+    node.properties['aria-label'] = regionLabel;
+  },
+};
+const transformers = yaml ? [transformerWorkflowExpressions(), nameRegion] : [nameRegion];
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark-default' } as const;
 ---
 
 {
@@ -65,12 +78,12 @@ const transformers = yaml ? [transformerWorkflowExpressions()] : [];
         </button>
         <span class="visually-hidden copy-status" role="status" aria-live="polite" />
       </div>
-      <Code code={source} lang={lang as any} themes={{ light: 'github-light', dark: 'github-dark' }} transformers={transformers} />
+      <Code code={source} lang={lang as any} themes={themes} transformers={transformers} />
     </div>
   ) : (
     <div class="code-block">
       <span class="lang">{label ?? lang}</span>
-      <Code code={source} lang={lang as any} themes={{ light: 'github-light', dark: 'github-dark' }} transformers={transformers} />
+      <Code code={source} lang={lang as any} themes={themes} transformers={transformers} />
     </div>
   )
 }
