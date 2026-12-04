@@ -36,6 +36,12 @@
   --accent-orange: #9a6700;
   --accent-red: #cf222e;
   --accent-cyan: #1b7c83;
+  /* Darker, text-only shades of the accents above, for small text on their own
+     tints. The brand colours stay on borders, bars and tints. */
+  --accent-blue-text: #0550ae;
+  --accent-green-text: #116329;
+  --accent-orange-text: #7d4e00;
+  --accent-cyan-text: #136068;
 
   --header-bg: rgba(255, 255, 255, .85);
   --code-bg: var(--surface);
@@ -95,6 +101,11 @@ html[data-theme="dark"] {
   --accent-orange: #d29922;
   --accent-red: #f85149;
   --accent-cyan: #39d2c0;
+  /* On the dark canvas the accents already clear 4.5:1 as text. */
+  --accent-blue-text: var(--accent-blue);
+  --accent-green-text: var(--accent-green);
+  --accent-orange-text: var(--accent-orange);
+  --accent-cyan-text: var(--accent-cyan);
 
   --header-bg: rgba(13, 17, 23, .85);
   --code-inline-bg: var(--surface-3);
@@ -127,6 +138,13 @@ body {
 
 a { color: var(--accent-blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* Links inside running text are underlined, so colour is never the only thing
+   that marks them out (WCAG 1.4.1). Cards, the pager, the outline and the
+   navigation keep their own styling. */
+.content :is(p, li, td, dd) a:not(.skill-card, .pipe-card, .label),
+.callout a, .checklist a {
+  text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px;
+}
 img { max-width: 100%; }
 
 /* GitHub's focus ring: a solid accent-blue outline, always visible on keyboard focus. */
@@ -276,6 +294,9 @@ img { max-width: 100%; }
   flex: 1; min-width: 0; border: 0; background: none; outline: none;
   font: inherit; font-size: 15px; color: var(--text);
 }
+/* The input drops its own outline inside the field, so the field shows focus
+   with an accent underline instead. */
+.sm-field:focus-within { box-shadow: inset 0 -2px 0 var(--accent-blue); }
 .sm-input::placeholder { color: var(--text-muted); }
 .sm-input::-webkit-search-cancel-button { display: none; }
 .sm-close {
@@ -312,7 +333,7 @@ img { max-width: 100%; }
 }
 .sm-results mark {
   background: color-mix(in srgb, var(--accent-orange) 30%, transparent);
-  color: inherit; border-radius: 3px; padding: 0 1px;
+  color: var(--text); border-radius: 3px; padding: 0 1px;
 }
 .sm-foot {
   display: flex; gap: 16px; flex-wrap: wrap;
@@ -468,7 +489,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 .sb-group + .sb-group { margin-top: 6px; }
 .sb-group-label {
   font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
-  line-height: 1.5; color: var(--text-muted); padding: 6px 16px 3px;
+  line-height: 1.5; color: var(--text-soft); padding: 6px 16px 3px;
 }
 .sb-link {
   display: flex; align-items: center; gap: 10px;
@@ -515,20 +536,21 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 /* GitHub Labels: rounded pills on a 15% tint of their colour. */
 .label {
   --label: var(--accent-blue);
+  --label-text: var(--accent-blue-text);
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 12px; font-weight: 500; line-height: 18px;
   padding: 1px 9px; border-radius: 2em; white-space: nowrap;
-  color: var(--label);
+  color: var(--label-text);
   background: color-mix(in srgb, var(--label) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--label) 30%, transparent);
 }
 .label .octicon { width: 12px; height: 12px; }
-.label.l-green  { --label: var(--accent-green); }
-.label.l-purple { --label: var(--accent-purple); }
-.label.l-orange { --label: var(--accent-orange); }
-.label.l-red    { --label: var(--accent-red); }
-.label.l-cyan   { --label: var(--accent-cyan); }
-.label.l-accent { --label: var(--accent, var(--accent-blue)); }
+.label.l-green  { --label: var(--accent-green); --label-text: var(--accent-green-text); }
+.label.l-purple { --label: var(--accent-purple); --label-text: var(--accent-purple); }
+.label.l-orange { --label: var(--accent-orange); --label-text: var(--accent-orange-text); }
+.label.l-red    { --label: var(--accent-red); --label-text: var(--accent-red); }
+.label.l-cyan   { --label: var(--accent-cyan); --label-text: var(--accent-cyan-text); }
+.label.l-accent { --label: var(--accent, var(--accent-blue)); --label-text: var(--label); }
 .label.l-neutral { color: var(--text-soft); background: var(--surface-2); border-color: var(--border); }
 
 /* GitHub Counters: small neutral pills. */
@@ -611,7 +633,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   padding: 12px 18px; margin: 20px 0 8px;
   font-size: 14px; color: var(--text-soft);
 }
-.disclaimer strong:first-child { color: var(--accent-orange); }
+.disclaimer strong:first-child { color: var(--accent-orange-text); }
 
 /* ===================== Page header ===================== */
 .breadcrumb {
@@ -950,7 +972,7 @@ html[data-theme="dark"] .float-top {
 .footer-inner { max-width: 1100px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 32px 48px; }
 .footer-col { flex: 1 1 200px; min-width: 0; }
 .footer-col-author { flex: 2.2 1 320px; }
-.footer-inner h5 {
+.footer-inner h2 {
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
   color: var(--text-soft); margin: 0 0 10px;
 }
@@ -960,7 +982,7 @@ html[data-theme="dark"] .float-top {
 .maintainer-badge {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--accent-green); background: color-mix(in srgb, var(--accent-green) 12%, transparent);
+  color: var(--accent-green-text); background: color-mix(in srgb, var(--accent-green) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-green) 35%, transparent);
   padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
 }
@@ -987,7 +1009,7 @@ html[data-theme="dark"] .float-top {
   border-radius: var(--radius); padding: 12px 16px; margin-top: 16px;
   font-size: 13px; color: var(--text-soft);
 }
-.star-cta strong { color: var(--accent-orange); }
+.star-cta strong { color: var(--accent-orange-text); }
 .star-cta p { margin: 0 0 12px; line-height: 1.55; }
 .issue-note {
   background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
@@ -1117,7 +1139,7 @@ html[data-theme="dark"] .float-top {
 .log-line { display: flex; align-items: center; gap: 6px; padding-right: 16px; white-space: pre; color: var(--text); }
 .log-line::before {
   content: attr(data-n); flex: none; width: 3.4em; margin-right: var(--indent, 0px); padding-right: 12px;
-  text-align: right; color: var(--text-muted); user-select: none;
+  text-align: right; color: var(--text-soft); user-select: none;
 }
 .log-group > .log-line:not(.log-summary) { --indent: 18px; }
 .log-summary { cursor: pointer; list-style: none; font-weight: 600; }
@@ -1129,12 +1151,13 @@ html[data-theme="dark"] .float-top {
 .log-warning { background: color-mix(in srgb, var(--accent-orange) 11%, transparent); }
 .log-notice  { background: color-mix(in srgb, var(--accent-blue) 9%, transparent); }
 .log-error .log-icon, .log-error .log-prefix     { color: var(--accent-red); }
-.log-warning .log-icon, .log-warning .log-prefix { color: var(--accent-orange); }
+.log-warning .log-icon { color: var(--accent-orange); }
+.log-warning .log-prefix { color: var(--accent-orange-text); }
 .log-notice .log-icon, .log-notice .log-prefix   { color: var(--accent-blue); }
 .log-prefix { font-weight: 600; }
 .log-debug .log-text { color: var(--accent-purple); }
 .log-mask { color: var(--text-muted); }
-.log-loc { color: var(--text-muted); }
+.log-loc { color: var(--text-soft); }
 
 /* ---------- Procedures as a job's steps ---------- */
 .job-steps { margin: 20px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
@@ -1171,7 +1194,7 @@ html[data-theme="dark"] .float-top {
 .mk-pass { background: color-mix(in srgb, var(--accent-green) 5%, transparent); }
 .mk-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; line-height: 22px; }
 .mk-fail .mk-label { color: var(--accent-red); }
-.mk-pass .mk-label { color: var(--accent-green); }
+.mk-pass .mk-label { color: var(--accent-green-text); }
 .mk-text { font-size: 14px; color: var(--text-soft); }
 .content .mk-text p { margin: 0 0 6px; }
 .mk-text > :last-child { margin-bottom: 0; }
