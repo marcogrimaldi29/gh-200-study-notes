@@ -5,9 +5,10 @@ quickly: runner images roll forward, actions ship new majors, limits change and 
 between one revision of the study guide and the next. Reports from people studying with the notes are how I catch it.
 
 > [!IMPORTANT]
-> **This repo takes issues, not pull requests.** Pull requests are turned off: I write every change myself and check it
-> against the GitHub documentation, so the notes keep one voice and every page stays consistent with the others. If you
-> know exactly how something should read, put your proposed wording in the issue. It's just as useful.
+> **This repo takes issues, not pull requests.** Pull requests are open to collaborators only: I write every change
+> myself and check it against the GitHub documentation, so the notes keep one voice and every page stays consistent with
+> the others. If you know exactly how something should read, put your proposed wording in the issue. It's just as
+> useful.
 
 ---
 
@@ -30,7 +31,7 @@ Every report fits one of the five types in the issue template:
 | **Content error** | Text, a table, a callout, a diagram or a code sample is wrong | A workflow sample reads a context where it isn't available, such as `secrets` in a job-level `if:`, or a run graph draws the `needs` order wrong |
 | **Outdated or renamed** | The product has changed since the page was written | A runner label now points to a newer image, a sample pins an action to a major that no longer runs, or a limit or retention default has changed |
 | **Exam coverage** | The notes don't match the official study guide | The study guide was revised after January 2026, or it lists a skill the notes don't cover |
-| **Site bug** | Search, navigation, the theme switcher, diagrams, layout, a broken link or accessibility | Search doesn't find `GITHUB_OUTPUT`, a log group won't fold, a run graph doesn't redraw in dark mode, or a table overflows on a phone |
+| **Site bug** | Search, navigation, the theme switcher, diagrams, layout, a broken link or accessibility | Search doesn't find `GITHUB_OUTPUT`, a log group won't fold, a run graph doesn't redraw in dark mode, or a control can't be reached with the keyboard |
 | **Suggestion** | Something could be clearer or easier to study | A topic that would read better as a decision tree, a new row for the scenario-to-answer table, or another exam caveat |
 
 ## 🔎 Before You Open an Issue
@@ -73,8 +74,11 @@ Every report fits one of the five types in the issue template:
 - **For a workflow or action sample:** the key or line that's wrong and, if you ran it, the error or log line you got
 - **For site bugs:** the steps to reproduce it, what you expected and what happened instead, your browser and device,
   and a screenshot if it shows the problem
-- **Your proposed wording**, if you have it. With pull requests turned off, it's the closest thing to suggesting an edit
-  directly
+- **For an accessibility barrier:** any assistive technology you use, too. The
+  [accessibility statement](https://github.com/marcogrimaldi29/gh-200-study-notes/blob/main/.github/ACCESSIBILITY.md)
+  lists what helps most
+- **Your proposed wording**, if you have it. With pull requests limited to collaborators, it's the closest thing to
+  suggesting an edit directly
 
 ## 🚫 Out of Scope
 
@@ -97,7 +101,8 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
   placements won't be added.
 - **Security vulnerabilities.** Please
   [report these privately](https://github.com/marcogrimaldi29/gh-200-study-notes/security/advisories/new), as the
-  [security policy](SECURITY.md) describes, not in a public issue.
+  [security policy](https://github.com/marcogrimaldi29/gh-200-study-notes/blob/main/.github/SECURITY.md) describes, not
+  in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -112,14 +117,16 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the
+[Code of Conduct](https://github.com/marcogrimaldi29/gh-200-study-notes/blob/main/.github/CODE_OF_CONDUCT.md). Comments
+that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ## 🔒 Security
 
 Found a security problem with the site or this repo? Please don't open a public issue. Use
 [Report a vulnerability](https://github.com/marcogrimaldi29/gh-200-study-notes/security/advisories/new) instead, so only
-you and I can see it. The [security policy](SECURITY.md) has the details.
+you and I can see it. The
+[security policy](https://github.com/marcogrimaldi29/gh-200-study-notes/blob/main/.github/SECURITY.md) has the details.
 
 ---
 

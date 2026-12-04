@@ -50,13 +50,14 @@ instead, starting it with **"Security: GH-200 Study Notes"** so it stands out.
 - **GitHub itself**, including GitHub Actions, GitHub-hosted runners and GitHub Pages. Report these through
   [GitHub's bug bounty program](https://bounty.github.com/). For Microsoft Learn or another Microsoft product, use the
   [Microsoft Security Response Center](https://msrc.microsoft.com/create-report).
-- **A vulnerability in Astro, Mermaid, Primer Octicons, or another dependency or action itself.** Report it to that
-  project. If this repo uses an affected version, let me know as well.
+- **A vulnerability in Astro, Mermaid, Shiki, Primer Octicons, or another dependency or action itself.** Report it to
+  that project. If this repo uses an affected version, let me know as well.
 - **HTTP response headers set by GitHub Pages.** The repo can't change them.
 - **Automated scanner output** with no demonstrated impact on this site.
 - **An insecure pattern in the notes**, such as a workflow sample that puts `${{ github.event.issue.title }}` straight
   into a `run:` script, or grants more `permissions` than it needs. That's a content issue, so it's welcome as a public
-  issue. See the [contributing guide](CONTRIBUTING.md).
+  issue. See the
+  [contributing guide](https://github.com/marcogrimaldi29/gh-200-study-notes/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 

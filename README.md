@@ -30,7 +30,7 @@ starts — with run graphs, real workflow and action samples, log walk-throughs 
 - **Pages that read like the Actions tab**: run graphs for job dependencies, job logs with folding groups and annotations, workflow files with their paths, and `${{ }}` expressions highlighted the way GitHub's editor does
 - **Two-rail navigation** — the page list on the left, and an **On this page** outline on the right that follows you as you scroll
 - **Light and dark mode**, switched by the sunrise brand mark that rises into a full sun
-- Designed for phones, tablets and laptops alike, with keyboard and screen-reader support
+- Designed for phones, tablets and laptops alike, with keyboard and screen-reader support — see the [accessibility statement](.github/ACCESSIBILITY.md)
 
 ## 🤖 A Note on AI
 
