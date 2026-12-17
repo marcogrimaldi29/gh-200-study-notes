@@ -18,5 +18,8 @@
     "@primer/octicons": "^19.42.0",
     "astro": "^7.4.7",
     "mermaid": "^12.3.0"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
